@@ -34,7 +34,7 @@ const PositionsForm = () => {
   // Starter offices so a new club isn't facing a blank page. Editable.
   const [positions, setPositions] = useState<PositionDraft[]>([
     newPosition("Chairperson", true),
-    newPosition("Secretary", true, "administrator"), // NEW
+    newPosition("Secretary", true, "coordinator"), // NEW
     newPosition("Treasurer", true, "treasurer"), // NEW
   ]);
   const [formError, setFormError] = useState("");

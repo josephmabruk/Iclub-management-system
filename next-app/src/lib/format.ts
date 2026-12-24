@@ -16,3 +16,10 @@ export const formatDay = (day: string) =>
     dateStyle: "full",
     timeZone: "UTC",
   }).format(new Date(`${day}T00:00:00Z`));
+
+/** Whole days from today (or `from`) until a YYYY-MM-DD day. Negative once it has passed. */
+export const daysUntil = (day: string, from = todayInNairobi()) =>
+  Math.round(
+    (Date.parse(`${day}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) /
+      86_400_000,
+  );

@@ -8,6 +8,7 @@ import { getErrorMessage } from "@/lib/utils";
 import {
   useChangeRecordStateMutation,
   useTransferCustodyMutation,
+  useReceiveRecordMutation,
 } from "@/store/api/recordsApi";
 import type { RecordView } from "@/types";
 
@@ -29,6 +30,9 @@ const RecordActions = ({ item, offices, canManage, canWriteOff }: Props) => {
     useTransferCustodyMutation();
   const [changeState, { isLoading: changing, error: stateError }] =
     useChangeRecordStateMutation();
+
+  const [receive, { isLoading: receiving, error: receiveError }] =
+    useReceiveRecordMutation();
 
   /**FUNCTIONS */
   const handleTransfer = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -86,7 +90,23 @@ const RecordActions = ({ item, offices, canManage, canWriteOff }: Props) => {
             Write off
           </Button>
         )}
+        {canManage && item.outstanding && (
+          <Button
+            size="sm"
+            variant="ghost"
+            loading={receiving}
+            onClick={() => receive({ id: item.id })}
+          >
+            Mark Received
+          </Button>
+        )}
       </div>
+
+      {receiveError && (
+        <p role="alert" className="text-xs text-red-600">
+          {getErrorMessage(receiveError)}
+        </p>
+      )}
 
       {panel === "transfer" && (
         <form

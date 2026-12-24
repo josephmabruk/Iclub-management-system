@@ -56,7 +56,7 @@ export const APP_NAV: readonly NavItem[] = [
     needs: "finance.view",
   },
   { label: "Records & custody", href: ROUTES.records, ready: true },
-  { label: "Handovers", href: ROUTES.handovers, ready: false },
+  { label: "Handovers", href: ROUTES.handovers, ready: true },
 ] as const;
 
 export const SETUP_STEPS = [
@@ -88,14 +88,17 @@ export const ATTENDANCE_LABELS = {
 } as const;
 
 export const ACCESS_LEVELS = {
-  administrator: "Administrator",
-  treasurer: "Treasurer",
-  officeholder: "Officeholder",
-  patron: "Patron (read-only)",
+  administrator: "Full access",
+  coordinator: "Officer + finance view",
+  officeholder: "Officer",
+  treasurer: "Treasurer (finance)",
+  patron: "Read-only + finance",
+  viewer: "Read-only",
 } as const;
 
 export const PERMISSIONS = [
   "club.manage",
+  "members.view",
   "members.manage",
   "members.import",
   "leadership.manage",

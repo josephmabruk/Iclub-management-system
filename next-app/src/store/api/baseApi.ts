@@ -28,6 +28,7 @@ export const baseApi = createApi({
     "Attendance",
     "Finance",
     "Record",
+    "Handover",
   ],
   endpoints: () => ({}),
 });

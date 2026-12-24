@@ -426,3 +426,62 @@ export type ChangeStateRequest = {
   date: string;
   reason: string;
 };
+
+export type Disposition = "transferred" | "outstanding";
+
+export type HandoverItem = {
+  recordId: string;
+  name: string;
+  kind: RecordKind;
+  location: string;
+  disposition: Disposition | null;
+  note: string;
+};
+
+export type HandoverReceipt = {
+  office: string;
+  outgoing: string;
+  incoming: string;
+  closedAt: string;
+  transferred: { name: string; location: string }[];
+  outstanding: { name: string; location: string; note: string }[];
+};
+
+export type Handover = {
+  id: string;
+  positionId: string;
+  positionName: string;
+  outgoingMemberId: string;
+  incomingMemberId: string;
+  status: "open" | "closed";
+  items: HandoverItem[];
+  openedAt: string;
+  openedBy: string;
+  outgoingConfirmedAt?: string;
+  incomingConfirmedAt?: string;
+  closedAt?: string;
+  receipt?: HandoverReceipt;
+  history: MemberEvent[];
+};
+
+export type HandoverView = Handover & {
+  outgoingName: string;
+  incomingName: string;
+  outgoingHasAccount: boolean;
+  incomingHasAccount: boolean;
+  viewerRole: "outgoing" | "incoming" | null;
+  escalated: boolean;
+};
+
+export type StartHandoverRequest = {
+  positionId: string;
+  incomingMemberId: string;
+};
+export type MarkItemRequest = {
+  handoverId: string;
+  recordId: string;
+  disposition: Disposition;
+  note: string;
+};
+export type ConfirmHandoverRequest = { handoverId: string };
+export type ReceiveRecordRequest = { id: string };

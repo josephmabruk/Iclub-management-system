@@ -19,6 +19,7 @@ import type {
   FinancialYear,
   LedgerEntry,
   RecordItem,
+  Handover,
 } from "@/types";
 import { PERMISSIONS } from "@/constants";
 import { todayInNairobi } from "@/lib/format";
@@ -41,6 +42,7 @@ type MockDb = {
   financialYears: Record<string, FinancialYear[]>;
   ledger: Record<string, LedgerEntry[]>;
   records: Record<string, RecordItem[]>;
+  handovers: Record<string, Handover[]>;
 };
 
 const SESSION_COOKIE = "session";
@@ -96,6 +98,7 @@ export const db: MockDb = (globalForMock.mockDb ??= {
   financialYears: {},
   ledger: {},
   records: {},
+  handovers: {},
 });
 
 export const accessFor = (user: StoredUser) => {

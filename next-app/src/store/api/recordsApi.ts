@@ -4,6 +4,7 @@ import type {
   RecordView,
   RegisterRecordRequest,
   TransferCustodyRequest,
+  ReceiveRecordRequest,
 } from "@/types";
 import { baseApi } from "./baseApi";
 
@@ -25,6 +26,10 @@ export const recordsApi = baseApi.injectEndpoints({
       query: (body) => ({ url: "/records/state", method: "POST", body }),
       invalidatesTags: ["Record"],
     }),
+    receiveRecord: build.mutation<RecordItem, ReceiveRecordRequest>({
+      query: (body) => ({ url: "/records/receive", method: "POST", body }),
+      invalidatesTags: ["Record"],
+    }),
   }),
 });
 
@@ -33,4 +38,5 @@ export const {
   useRegisterRecordMutation,
   useTransferCustodyMutation,
   useChangeRecordStateMutation,
+  useReceiveRecordMutation,
 } = recordsApi;

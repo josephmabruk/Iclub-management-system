@@ -80,7 +80,7 @@ const RecordsContent = () => {
     const matchesKind = kind === "all" || item.kind === kind;
     const matchesDocType = docType === "all" || item.docType === docType;
     const matchesOutstanding =
-       !onlyOutstanding || (!!item.outstanding && item.state === "held");
+      !onlyOutstanding || (!!item.outstanding && item.state === "held");
 
     return matchesSearch && matchesKind && matchesDocType && matchesOutstanding;
   });
