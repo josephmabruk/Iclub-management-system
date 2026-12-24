@@ -5,7 +5,7 @@ import { authApi } from "./authApi";
 export const clubApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     createClub: build.mutation<Club, CreateClubRequest>({
-      query: (body) => ({ url: "/club", method: "POST", body }),
+      query: (body) => ({ url: "/clubs", method: "POST", body }),
       invalidatesTags: ["User"],
     }),
     // NEW: add this entry
